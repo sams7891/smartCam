@@ -1,0 +1,13 @@
+body {
+    margin: 0;
+    background: #111;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+}
+
+#camera {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 5vh;
+}

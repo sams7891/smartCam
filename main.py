@@ -1,9 +1,13 @@
 
 import cv2
-from flask import Flask, Response
+from flask import Flask, Response, render_template
 
-app = Flask(__name__)
-
+app = Flask(
+    __name__,
+    template_folder="web/templates",
+    static_folder="web/static",
+    static_url_path="/static"
+)
 camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
 
 if not camera.isOpened():
@@ -40,21 +44,7 @@ def generate_frames():
 
 @app.route("/")
 def index():
-    return """
-    <html>
-        <head>
-            <title>SmartCam</title>
-            <meta name="viewport"
-                  content="width=device-width, initial-scale=1">
-        </head>
-        <body style="margin:0;background:#111;display:grid;
-                     place-items:center;height:100vh;">
-            <img src="/video"
-                 style="max-width:100%;max-height:100vh;">
-        </body>
-    </html>
-    """
-
+    return render_template("index.html")
 
 @app.route("/video")
 def video():
@@ -69,3 +59,5 @@ if __name__ == "__main__":
         app.run(host="0.0.0.0", port=5000)
     finally:
         camera.release()
+
+#hello world
